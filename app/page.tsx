@@ -1,17 +1,11 @@
-'use client';
+import type { Metadata } from "next";
+import Dashboard from "@/app/dashboard/components/dashboard";
 
-import { Button, HStack } from "@chakra-ui/react"
+export const metadata: Metadata = {
+  title: "Home - Market Wizard",
+  description: "Market performance dashboard",
+};
 
-export default function Home() {
-  return (
-    <div>
-      <main>
-        Hello World!
-        <HStack>
-          <Button>Click me</Button>
-          <Button>Click me</Button>
-        </HStack>
-      </main>
-    </div>
-  );
+export default function HomePage() {
+  return <Dashboard />;
 }
