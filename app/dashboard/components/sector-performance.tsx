@@ -10,38 +10,37 @@ import {
   useBreakpointValue,
 } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import { SectorPerformanceDataType, SectorType } from "@/shared/types";
-import Loading from "@/shared/loading";
 import { drop, take } from "es-toolkit";
 import { useContext, useMemo } from "react";
 import {
   LuActivity,
-  LuAxis3D,
-  LuBanknote,
-  LuArchive,
-  LuAtom,
+  LuAmbulance,
+  LuAntenna,
+  LuAnvil,
   LuAperture,
   LuApple,
-  LuAnvil,
-  LuAntenna,
+  LuArchive,
+  LuAtom,
   LuAward,
-  LuAmbulance,
+  LuAxis3D,
+  LuBanknote,
   LuBolt,
 } from "react-icons/lu";
+import { apiFetch } from "@/shared/api";
 import { CountryContext } from "@/shared/context/country-context";
 import { lastUpdatedAt } from "@/shared/helpers";
+import Loading from "@/shared/loading";
+import { type SectorPerformanceDataType, SectorType } from "@/shared/types";
 
 const useSectorPerformance = () => {
   const countries = useContext(CountryContext);
 
   return useQuery<SectorPerformanceDataType>({
     queryKey: ["sector-performance", countries],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<SectorPerformanceDataType>(
         `/api/sector-performance?countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 };
 

@@ -11,54 +11,44 @@ import {
   Stack,
   Table,
 } from "@chakra-ui/react";
-import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { LuCirclePlus, LuPencilOff } from "react-icons/lu";
+import {
+  useCreateWatchlistItem,
+  useDeleteWatchlistItem,
+} from "@/app/watchlist/hooks";
+import type { Watchlist } from "@/app/watchlist/types";
 import { toaster } from "@/components/ui/toaster";
 import { Tooltip } from "@/components/ui/tooltip";
-import { queryClient } from "@/shared/queryClient";
-import type { WatchListType } from "@/shared/types";
 
 export type WatchlistTableType = {
-  watchlist: WatchListType;
+  watchlist: Watchlist;
 };
 
 export const WatchlistTable = ({ watchlist }: WatchlistTableType) => {
   const [ticker, setTicker] = useState<string>("");
   const [open, setOpen] = useState(false);
 
-  const useCreateWatchlistItem = useMutation({
-    mutationFn: async (watchlistItem: {
-      watchlistId: string;
-      ticker: string;
-    }) => {
-      const response = await fetch("/api/watchlist-item", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(watchlistItem),
-      });
-      return await response.json();
-    },
+  const createWatchlistItem = useCreateWatchlistItem(() => {
+    toaster.create({
+      title: `Watchlist item creation failed!`,
+      type: "error",
+    });
   });
 
-  const useDeleteWatchlistItem = useMutation({
-    mutationFn: async (watchlist: { id: string; itemId: string }) => {
-      const response = await fetch("/api/watchlist-item", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(watchlist),
-      });
-      return await response.json();
-    },
+  const deleteWatchlistItem = useDeleteWatchlistItem(() => {
+    toaster.create({
+      title: `Watchlist item delete failed!`,
+      type: "error",
+    });
   });
 
   const handleCreate = async (watchlistId: string, ticker: string) => {
     try {
-      await useCreateWatchlistItem.mutateAsync({
+      await createWatchlistItem.mutateAsync({
         watchlistId,
         ticker,
       });
-      await queryClient.invalidateQueries({ queryKey: ["watchlist"] });
 
       setTicker("");
       setOpen(false);
@@ -68,33 +58,22 @@ export const WatchlistTable = ({ watchlist }: WatchlistTableType) => {
         type: "success",
       });
     } catch (e) {
-      toaster.create({
-        title: `Watchlist item creation failed!`,
-        type: "success",
-      });
-
       console.error(e);
     }
   };
 
   const handleDelete = async (id: string, itemId: string) => {
     try {
-      await useDeleteWatchlistItem.mutateAsync({
-        id,
+      await deleteWatchlistItem.mutateAsync({
+        watchlistId: id,
         itemId,
       });
-      await queryClient.invalidateQueries({ queryKey: ["watchlist"] });
 
       toaster.create({
         title: `Watchlist item deleted successfully!`,
         type: "success",
       });
     } catch (e) {
-      toaster.create({
-        title: `Watchlist item delete failed!`,
-        type: "success",
-      });
-
       console.error(e);
     }
   };

@@ -1,28 +1,15 @@
 "use client";
 
 import { Breadcrumb, Button } from "@chakra-ui/react";
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
-import { useState } from "react";
 import { LuLoaderCircle } from "react-icons/lu";
 import { AccordionWatchlist } from "@/app/watchlist/components/accordion-watchlist";
+import {
+  useDeleteWatchlist,
+  useUpdateWatchlist,
+  useWatchlists,
+} from "@/app/watchlist/hooks";
 import { toaster } from "@/components/ui/toaster";
 import Loading from "@/shared/loading";
-import { queryClient } from "@/shared/queryClient";
-import type { WatchListPageType } from "@/shared/types";
-
-const useWatchlists = () => {
-  return useInfiniteQuery<WatchListPageType, Error>({
-    queryKey: ["watchlist"],
-    queryFn: async ({ pageParam = "0" }) => {
-      const response = await fetch(`/api/watchlist?cursor=${pageParam}`);
-      return await response.json();
-    },
-    getNextPageParam: (lastPage) => {
-      return lastPage.nextCursor || undefined;
-    },
-    initialPageParam: "0",
-  });
-};
 
 const Watchlist = () => {
   const {
@@ -34,65 +21,25 @@ const Watchlist = () => {
     isFetchingNextPage,
   } = useWatchlists();
 
-  // const useCreateWatchlist = useMutation({
-  //   mutationFn: async () => {
-  //     const response = await fetch("/api/watchlists", {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({ name: watchlist } as { name: string }),
-  //     });
-  //     if (!response.ok) throw new Error(response.statusText);
-  //
-  //     return await response.json();
-  //   },
-  //   onError: () => {
-  //     toaster.create({
-  //       title: `Watchlist can't be created! Please try again later!`,
-  //       type: "error",
-  //     });
-  //   },
-  // });
-
-  const useUpdateWatchlist = useMutation({
-    mutationFn: async (watchlist: { id: string; name: string }) => {
-      const response = await fetch("/api/watchlist", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(watchlist),
-      });
-      return await response.json();
-    },
-    onError: () => {
-      toaster.create({
-        title: `Watchlist can't be updated! Please try again later!`,
-        type: "error",
-      });
-    },
+  const updateWatchlist = useUpdateWatchlist(() => {
+    toaster.create({
+      title: `Watchlist can't be updated! Please try again later!`,
+      type: "error",
+    });
   });
 
-  const useDeleteWatchlist = useMutation({
-    mutationFn: async (watchlist: { id: string }) => {
-      const response = await fetch("/api/watchlist", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(watchlist),
-      });
-      return await response.json();
-    },
-    onError: () => {
-      toaster.create({
-        title: `Watchlist can't be deleted! Please try again later!`,
-        type: "error",
-      });
-    },
+  const deleteWatchlist = useDeleteWatchlist(() => {
+    toaster.create({
+      title: `Watchlist can't be deleted! Please try again later!`,
+      type: "error",
+    });
   });
 
   const handleUpdate = async (id: string, watchlistName: string) => {
-    await useUpdateWatchlist.mutateAsync({
+    await updateWatchlist.mutateAsync({
       id,
       name: watchlistName,
     });
-    await queryClient.invalidateQueries({ queryKey: ["watchlist"] });
 
     toaster.create({
       title: `Watchlist updated successfully!`,
@@ -101,10 +48,9 @@ const Watchlist = () => {
   };
 
   const handleDelete = async (id: string) => {
-    await useDeleteWatchlist.mutateAsync({
+    await deleteWatchlist.mutateAsync({
       id,
     });
-    await queryClient.invalidateQueries({ queryKey: ["watchlist"] });
 
     toaster.create({
       title: `Watchlist deleted successfully!`,

@@ -1,30 +1,29 @@
 "use client";
 
-import Loading from "@/shared/loading";
 import { FormatNumber, Table, Tag } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import {
+import { useContext } from "react";
+import { apiFetch } from "@/shared/api";
+import { CountryContext } from "@/shared/context/country-context";
+import { lastUpdatedAt } from "@/shared/helpers";
+import Loading from "@/shared/loading";
+import type {
   GainersDataType,
   LosersDataType,
   SectorType,
   TopIndustriesDataType,
   WorstIndustriesDataType,
 } from "@/shared/types";
-import { useContext } from "react";
-import { CountryContext } from "@/shared/context/country-context";
-import { lastUpdatedAt } from "@/shared/helpers";
 
 const useGainers = (period: number) => {
   const countries = useContext(CountryContext);
 
   return useQuery<GainersDataType>({
     queryKey: ["top-gainers", period, countries],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<GainersDataType>(
         `/api/top-gainers?period=${encodeURIComponent(period)}&countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 };
 
@@ -33,12 +32,10 @@ const useLosers = (period: number) => {
 
   return useQuery<LosersDataType>({
     queryKey: ["top-losers", period, countries],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<LosersDataType>(
         `/api/top-losers?period=${encodeURIComponent(period)}&countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 };
 
@@ -47,12 +44,10 @@ const useTopIndustries = (period: number) => {
 
   const { isPending, error, data } = useQuery<TopIndustriesDataType>({
     queryKey: ["top-industries", period, countries],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<TopIndustriesDataType>(
         `/api/top-industries?period=${encodeURIComponent(period)}&countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 
   return {
@@ -67,12 +62,10 @@ const useWorstIndustries = (period: number) => {
 
   const { isPending, error, data } = useQuery<WorstIndustriesDataType>({
     queryKey: ["worst-industries", period, countries],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<WorstIndustriesDataType>(
         `/api/worst-industries?period=${encodeURIComponent(period)}&countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 
   return {

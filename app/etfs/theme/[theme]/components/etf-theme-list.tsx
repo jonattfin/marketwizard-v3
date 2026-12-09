@@ -14,6 +14,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { apiFetch } from "@/shared/api";
 import Loading from "@/shared/loading";
 import type { EtfThemeByIdType } from "@/shared/types";
 
@@ -24,10 +25,7 @@ export type EtfThemeListProps = {
 const useEtfTheme = (theme: string) => {
   const { isPending, error, data } = useQuery<EtfThemeByIdType>({
     queryKey: ["etf", theme],
-    queryFn: async () => {
-      const response = await fetch(`/api/etf/${theme}`);
-      return await response.json();
-    },
+    queryFn: () => apiFetch<EtfThemeByIdType>(`/api/etf/${theme}`),
   });
 
   return { isPending, error, data: data };

@@ -17,11 +17,11 @@ import {
 import { useState } from "react";
 import { LuAtom, LuBrush, LuPencilOff } from "react-icons/lu";
 import { WatchlistTable } from "@/app/watchlist/components/watchlist-table";
+import type { Watchlist } from "@/app/watchlist/types";
 import { Tooltip } from "@/components/ui/tooltip";
-import type { WatchListType } from "@/shared/types";
 
 export type AccordionWatchlistProps = {
-  watchlists: WatchListType[];
+  watchlists: Watchlist[];
   handleUpdate: (id: string, watchlistName: string) => Promise<void>;
   handleDelete: (id: string) => Promise<void>;
 };

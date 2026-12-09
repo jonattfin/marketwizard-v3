@@ -3,16 +3,14 @@
 import { Breadcrumb, Card, Grid, Image } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import { apiFetch } from "@/shared/api";
 import Loading from "@/shared/loading";
 import type { EtfThemeType } from "@/shared/types";
 
 const useEtfThemes = () => {
   const { isPending, error, data } = useQuery<EtfThemeType[]>({
     queryKey: ["etf"],
-    queryFn: async () => {
-      const response = await fetch("/api/etf");
-      return await response.json();
-    },
+    queryFn: () => apiFetch<EtfThemeType[]>("/api/etf"),
   });
 
   return { isPending, error, data: data ?? [] };

@@ -6,16 +6,15 @@ import { LuSquareCheck, LuUser } from "react-icons/lu";
 import { AllocationTable } from "@/app/lazy-portfolios/[id]/components/allocation-table";
 import { CorrelationTable } from "@/app/lazy-portfolios/[id]/components/correlation-table";
 import { PortfolioReturns } from "@/app/lazy-portfolios/[id]/components/portfolio-returns";
+import { apiFetch } from "@/shared/api";
 import Loading from "@/shared/loading";
 import type { LazyPortfolioType } from "@/shared/types";
 
 const useLazyPortfolioById = (id: string | undefined) => {
   return useQuery<LazyPortfolioType | undefined>({
     queryKey: ["lazy-portfolio", id],
-    queryFn: async () => {
-      const response = await fetch(`/api/lazy-portfolios/${id}`);
-      return await response.json();
-    },
+    queryFn: () =>
+      apiFetch<LazyPortfolioType | undefined>(`/api/lazy-portfolios/${id}`),
   });
 };
 

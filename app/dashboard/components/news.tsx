@@ -1,26 +1,25 @@
 "use client";
 
 import { Icon, Table } from "@chakra-ui/react";
-import Loading from "@/shared/loading";
-import { TopNewsDataType } from "@/shared/types";
 import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
-import { CountryContext } from "@/shared/context/country-context";
-import { Tooltip } from "@/components/ui/tooltip";
 import { LuInfo } from "react-icons/lu";
+import { Tooltip } from "@/components/ui/tooltip";
+import { apiFetch } from "@/shared/api";
+import { CountryContext } from "@/shared/context/country-context";
 import { lastUpdatedAt } from "@/shared/helpers";
+import Loading from "@/shared/loading";
+import type { TopNewsDataType } from "@/shared/types";
 
 const useTopNews = () => {
   const countries = useContext(CountryContext);
 
   return useQuery<TopNewsDataType>({
     queryKey: ["top-news", countries],
-    queryFn: async () => {
-      const response = await fetch(
-        `api/top-news?countries=${encodeURIComponent(JSON.stringify(countries))}`,
-      );
-      return await response.json();
-    },
+    queryFn: () =>
+      apiFetch<TopNewsDataType>(
+        `/api/top-news?countries=${encodeURIComponent(JSON.stringify(countries))}`,
+      ),
   });
 };
 

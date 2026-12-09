@@ -1,17 +1,17 @@
 import { LoremIpsum } from "lorem-ipsum";
 import type { IWatchlistRepository } from "@/app/database/interfaces/i-watchlist-repository";
 import type {
-  WatchListPageType,
-  WatchListType,
-  WatchlistItemType,
-} from "@/shared/types";
+  Watchlist,
+  WatchlistItem,
+  WatchlistPage,
+} from "@/app/watchlist/types";
 
 const lorem = new LoremIpsum();
 
 export class WatchlistRepository implements IWatchlistRepository {
   private readonly watchlists = createWatchlists();
 
-  async createWatchlist(name: string): Promise<WatchListType> {
+  async createWatchlist(name: string): Promise<Watchlist> {
     const newWatchlist = {
       id: lorem.generateWords(1),
       name,
@@ -25,7 +25,7 @@ export class WatchlistRepository implements IWatchlistRepository {
   async createWatchlistItem(
     watchlistId: string,
     ticker: string,
-  ): Promise<WatchlistItemType> {
+  ): Promise<WatchlistItem> {
     const watchlist = this.watchlists.items.find((w) => w.id === watchlistId);
     const watchlistItem = {
       id: lorem.generateWords(1),
@@ -59,7 +59,7 @@ export class WatchlistRepository implements IWatchlistRepository {
     return undefined;
   }
 
-  async fetchWatchlist(cursor: string = "0"): Promise<WatchListPageType> {
+  async fetchWatchlist(cursor: string = "0"): Promise<WatchlistPage> {
     const { items } = this.watchlists;
 
     const pageSize = 2;
@@ -81,7 +81,7 @@ export class WatchlistRepository implements IWatchlistRepository {
   }
 }
 
-function createWatchlists(): WatchListPageType {
+function createWatchlists(): WatchlistPage {
   const mag_seven = [
     "Nvidia",
     "Apple",
@@ -102,7 +102,7 @@ function createWatchlists(): WatchListPageType {
     }));
   };
 
-  const items: WatchListType[] = [
+  const items: Watchlist[] = [
     {
       id: "Mag 7",
       name: "Magnificent 7",
