@@ -3,7 +3,7 @@ import { MiscRepository } from "@/app/database/repositories/in-memory/misc-repos
 import { PortfolioRepository } from "@/app/database/repositories/in-memory/portfolio-repository";
 import { WatchlistRepository } from "@/app/database/repositories/in-memory/watchlist-repository";
 
-class UnitOfWork {
+export class RepositoryFacade {
   private readonly _miscRepository = new MiscRepository();
   private readonly _etfRepository = new EtfRepository();
   private readonly _portfolioRepository = new PortfolioRepository();
@@ -26,4 +26,4 @@ class UnitOfWork {
   }
 }
 
-export const unitOfWork = new UnitOfWork();
+export const repositoryFacade = new RepositoryFacade();
