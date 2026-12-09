@@ -1,6 +1,6 @@
 import { handle } from "@hono/vercel";
 import { Hono } from "hono";
-import { repositoryFacade } from "@/app/database/repository-facade";
+import { repositoryFacade } from "@/app/database/repository-provider";
 
 const app = new Hono().basePath("/api");
 
