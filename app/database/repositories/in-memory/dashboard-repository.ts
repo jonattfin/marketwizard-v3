@@ -15,14 +15,14 @@ import {
 } from "@/shared/types";
 import { orderBy, random, randomInt, range, take } from "es-toolkit";
 import { LoremIpsum } from "lorem-ipsum";
-import { IMiscRepository } from "@/app/database/interfaces/i-misc-repository";
+import { IDashboardRepository } from "@/app/database/interfaces/i-dashboard-repository";
 import * as builder from "../builder";
 import dayjs from "dayjs";
 
 const lorem = new LoremIpsum();
 
 
-export class MiscRepository implements IMiscRepository {
+export class DashboardRepository implements IDashboardRepository {
   private readonly etfs = createEtfs();
 
   async fetchTopNews(countries: string[]): Promise<TopNewsDataType> {

@@ -10,7 +10,7 @@ app.get("/hello", (c) => {
 
 app.get("/indices", async (c) => {
   return c.json(
-    await repositoryFacade.miscRepository.fetchIndicesPerformance(),
+    await repositoryFacade.dashboardRepository.fetchIndicesPerformance(),
   );
 });
 
@@ -18,7 +18,7 @@ app.get("/top-gainers", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   const period = c.req.query("period") ?? "1";
   return c.json(
-    await repositoryFacade.miscRepository.fetchGainers(
+    await repositoryFacade.dashboardRepository.fetchGainers(
       JSON.parse(countries) as string[],
       period,
     ),
@@ -29,7 +29,7 @@ app.get("/top-losers", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   const period = c.req.query("period") ?? "1";
   return c.json(
-    await repositoryFacade.miscRepository.fetchLosers(
+    await repositoryFacade.dashboardRepository.fetchLosers(
       JSON.parse(countries) as string[],
       period,
     ),
@@ -39,7 +39,7 @@ app.get("/top-losers", async (c) => {
 app.get("/top-news", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   return c.json(
-    await repositoryFacade.miscRepository.fetchTopNews(
+    await repositoryFacade.dashboardRepository.fetchTopNews(
       JSON.parse(countries) as string[],
     ),
   );
@@ -49,7 +49,7 @@ app.get("/top-industries", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   const period = c.req.query("period") ?? "1";
   return c.json(
-    await repositoryFacade.miscRepository.fetchTopIndustries(
+    await repositoryFacade.dashboardRepository.fetchTopIndustries(
       JSON.parse(countries) as string[],
       period,
     ),
@@ -60,7 +60,7 @@ app.get("/worst-industries", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   const period = c.req.query("period") ?? "1";
   return c.json(
-    await repositoryFacade.miscRepository.fetchWorstIndustries(
+    await repositoryFacade.dashboardRepository.fetchWorstIndustries(
       JSON.parse(countries) as string[],
       period,
     ),
@@ -70,14 +70,14 @@ app.get("/worst-industries", async (c) => {
 app.get("/sector-performance", async (c) => {
   const countries = c.req.query("countries") ?? "[]";
   return c.json(
-    await repositoryFacade.miscRepository.fetchSectorPerformance(
+    await repositoryFacade.dashboardRepository.fetchSectorPerformance(
       JSON.parse(countries) as string[],
     ),
   );
 });
 
 app.get("/map-performance", async (c) => {
-  return c.json(await repositoryFacade.miscRepository.fetchMapPerformance());
+  return c.json(await repositoryFacade.dashboardRepository.fetchMapPerformance());
 });
 
 app.get("/lazy-portfolios", async (c) => {

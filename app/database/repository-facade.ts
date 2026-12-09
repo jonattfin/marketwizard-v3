@@ -1,16 +1,16 @@
 import { EtfRepository } from "@/app/database/repositories/in-memory/etf-repository";
-import { MiscRepository } from "@/app/database/repositories/in-memory/misc-repository";
+import { DashboardRepository } from "@/app/database/repositories/in-memory/dashboard-repository";
 import { PortfolioRepository } from "@/app/database/repositories/in-memory/portfolio-repository";
 import { WatchlistRepository } from "@/app/database/repositories/in-memory/watchlist-repository";
 
 export class RepositoryFacade {
-  private readonly _miscRepository = new MiscRepository();
+  private readonly _dashboardRepository = new DashboardRepository();
   private readonly _etfRepository = new EtfRepository();
   private readonly _portfolioRepository = new PortfolioRepository();
   private readonly _watchlistRepository = new WatchlistRepository();
 
-  get miscRepository() {
-    return this._miscRepository;
+  get dashboardRepository() {
+    return this._dashboardRepository;
   }
 
   get etfRepository() {

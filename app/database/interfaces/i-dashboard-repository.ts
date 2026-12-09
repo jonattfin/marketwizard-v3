@@ -9,7 +9,7 @@ import {
   WorstIndustriesDataType,
 } from "@/shared/types";
 
-export interface IMiscRepository {
+export interface IDashboardRepository {
   fetchTopNews(countries: string[]): Promise<TopNewsDataType>;
 
   fetchIndicesPerformance(): Promise<IndicePerformanceDataType>;
