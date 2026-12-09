@@ -16,18 +16,17 @@ import { useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import LazyPortfoliosCards from "@/app/lazy-portfolios/components/lazy-portfolios-cards";
 import { PortfoliosTable } from "@/app/lazy-portfolios/components/portfolios-table";
+import { apiFetch } from "@/shared/api";
 import Loading from "@/shared/loading";
 import type { LazyPortfolioType } from "@/shared/types";
 
 const useLazyPortfolios = (pageNumber: number, pageSize: number) => {
   const { isPending, error, data } = useQuery<[number, LazyPortfolioType[]]>({
     queryKey: ["lazy-portfolios", pageNumber, pageSize],
-    queryFn: async () => {
-      const response = await fetch(
+    queryFn: () =>
+      apiFetch<[number, LazyPortfolioType[]]>(
         `/api/lazy-portfolios/?pageNumber=${encodeURIComponent(pageNumber)}&pageSize=${pageSize}`,
-      );
-      return await response.json();
-    },
+      ),
   });
 
   return { isPending, error, data: data ?? [0, []] };

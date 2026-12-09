@@ -1,16 +1,16 @@
 import type { IWatchlistRepository } from "@/app/database/interfaces/i-watchlist-repository";
 import type {
-  WatchListPageType,
-  WatchListType,
-  WatchlistItemType,
-} from "@/shared/types";
+  Watchlist,
+  WatchlistItem,
+  WatchlistPage,
+} from "@/app/watchlist/types";
 
 export class WatchlistRepository implements IWatchlistRepository {
-  async fetchWatchlist(_cursor: string): Promise<WatchListPageType> {
+  async fetchWatchlist(_cursor: string): Promise<WatchlistPage> {
     return { items: [], nextCursor: null };
   }
 
-  async createWatchlist(name: string): Promise<WatchListType> {
+  async createWatchlist(name: string): Promise<Watchlist> {
     return { id: "", name, items: [] };
   }
 
@@ -21,7 +21,7 @@ export class WatchlistRepository implements IWatchlistRepository {
   async createWatchlistItem(
     _watchlistId: string,
     symbol: string,
-  ): Promise<WatchlistItemType> {
+  ): Promise<WatchlistItem> {
     return { id: "", name: symbol, description: "", ticker: symbol };
   }
 

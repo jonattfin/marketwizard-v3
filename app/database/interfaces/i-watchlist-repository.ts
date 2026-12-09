@@ -1,13 +1,13 @@
 import type {
-  WatchListPageType,
-  WatchListType,
-  WatchlistItemType,
-} from "@/shared/types";
+  Watchlist,
+  WatchlistItem,
+  WatchlistPage,
+} from "@/app/watchlist/types";
 
 export interface IWatchlistRepository {
-  fetchWatchlist(cursor: string): Promise<WatchListPageType>;
+  fetchWatchlist(cursor: string): Promise<WatchlistPage>;
 
-  createWatchlist(name: string): Promise<WatchListType>;
+  createWatchlist(name: string): Promise<Watchlist>;
 
   updateWatchlist(id: string, name: string): Promise<void>;
 
@@ -16,7 +16,7 @@ export interface IWatchlistRepository {
   createWatchlistItem(
     watchlistId: string,
     symbol: string,
-  ): Promise<WatchlistItemType>;
+  ): Promise<WatchlistItem>;
 
   deleteWatchlistItem(
     watchlistId: string,

@@ -1,13 +1,13 @@
 "use client";
 
-import Loading from "@/shared/loading";
 import { Grid, GridItem } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import { IndicePerformanceDataType } from "@/shared/types";
-
 import React, { Suspense, useContext } from "react";
+import { apiFetch } from "@/shared/api";
 import { CountryContext } from "@/shared/context/country-context";
 import { IndicesTable } from "@/shared/indices-table";
+import Loading from "@/shared/loading";
+import type { IndicePerformanceDataType } from "@/shared/types";
 
 const WorldMap = React.lazy(
   () => import("@/app/dashboard/components/world-map"),
@@ -16,10 +16,7 @@ const WorldMap = React.lazy(
 export const useIndicesPerformance = () => {
   return useQuery<IndicePerformanceDataType>({
     queryKey: ["indices"],
-    queryFn: async () => {
-      const response = await fetch("/api/indices");
-      return await response.json();
-    },
+    queryFn: () => apiFetch<IndicePerformanceDataType>("/api/indices"),
   });
 };
 
