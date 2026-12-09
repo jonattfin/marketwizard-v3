@@ -1,13 +1,15 @@
-import { EtfRepository } from "@/app/database/repositories/in-memory/etf-repository";
-import { DashboardRepository } from "@/app/database/repositories/in-memory/dashboard-repository";
-import { PortfolioRepository } from "@/app/database/repositories/in-memory/portfolio-repository";
-import { WatchlistRepository } from "@/app/database/repositories/in-memory/watchlist-repository";
+import type { IDashboardRepository } from "@/app/database/interfaces/i-dashboard-repository";
+import type { IEtfRepository } from "@/app/database/interfaces/i-etf-repository";
+import type { IPortfolioRepository } from "@/app/database/interfaces/i-portfolio-repository";
+import type { IWatchlistRepository } from "@/app/database/interfaces/i-watchlist-repository";
 
 export class RepositoryFacade {
-  private readonly _dashboardRepository = new DashboardRepository();
-  private readonly _etfRepository = new EtfRepository();
-  private readonly _portfolioRepository = new PortfolioRepository();
-  private readonly _watchlistRepository = new WatchlistRepository();
+  constructor(
+    private readonly _dashboardRepository: IDashboardRepository,
+    private readonly _etfRepository: IEtfRepository,
+    private readonly _portfolioRepository: IPortfolioRepository,
+    private readonly _watchlistRepository: IWatchlistRepository,
+  ) {}
 
   get dashboardRepository() {
     return this._dashboardRepository;
@@ -25,5 +27,3 @@ export class RepositoryFacade {
     return this._watchlistRepository;
   }
 }
-
-export const repositoryFacade = new RepositoryFacade();
