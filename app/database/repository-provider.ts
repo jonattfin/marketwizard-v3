@@ -10,20 +10,19 @@ import { RepositoryFacade } from "@/app/database/repository-facade";
 
 let repositoryFacade: RepositoryFacade;
 
-if (process.env.NODE_ENV === "development") {
+if (process.env.NODE_ENV === "development" && !process.env.DATABASE_URL) {
   repositoryFacade = new RepositoryFacade(
     new InMemoryDashboardRepository(),
     new InMemoryEtfRepository(),
     new InMemoryPortfolioRepository(),
-    new InMemoryWatchlistRepository()
+    new InMemoryWatchlistRepository(),
   );
-
 } else {
   repositoryFacade = new RepositoryFacade(
     new RealDashboardRepository(),
     new RealEtfRepository(),
     new RealPortfolioRepository(),
-    new RealWatchlistRepository()
+    new RealWatchlistRepository(),
   );
 }
 
