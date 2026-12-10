@@ -8,7 +8,7 @@ import { PortfolioRepository as RealPortfolioRepository } from "@/app/database/r
 import { WatchlistRepository as RealWatchlistRepository } from "@/app/database/repositories/real/watchlist-repository";
 import { RepositoryFacade } from "@/app/database/repository-facade";
 
-let repositoryFacade;
+let repositoryFacade: RepositoryFacade;
 
 if (process.env.NODE_ENV === "development") {
   repositoryFacade = new RepositoryFacade(
