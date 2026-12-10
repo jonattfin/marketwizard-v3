@@ -20,11 +20,12 @@ pnpm db:generate
 pnpm db:migrate
 ```
 
-On Vercel, the `/api/cron/sync` endpoint is scheduled to run at the start of
-every UTC hour. Set `CRON_SECRET` in the deployment environment so Vercel can
-authorize the request. The job refreshes dashboard, ETF, and portfolio data
-from the in-memory repositories. It seeds the example watchlists only when the
-watchlist table is empty, and does not overwrite existing watchlists.
+On Vercel, the `/api/cron/sync` endpoint is scheduled to run daily at midnight
+UTC. This frequency works with Vercel Hobby plans. Set `CRON_SECRET` in the
+deployment environment so Vercel can authorize the request. The job refreshes
+dashboard, ETF, and portfolio data from the in-memory repositories. It seeds
+the example watchlists only when the watchlist table is empty, and does not
+overwrite existing watchlists.
 
 Dashboard responses are stored as JSONB in `dashboard_data.data`; each row is a
 response payload for its `kind`, exact `countries` array, and optional `period`.
