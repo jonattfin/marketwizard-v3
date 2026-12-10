@@ -6,6 +6,7 @@ import {
   type DashboardDataPayload,
   dashboardData,
 } from "@/app/database/schema";
+import { COUNTRY_CODES } from "@/shared/countries";
 import type {
   GainersDataType,
   IndicePerformanceDataType,
@@ -38,7 +39,25 @@ async function fetchSnapshot<T extends DashboardDataPayload>(
     .orderBy(desc(dashboardData.createdAt))
     .limit(1);
 
-  return snapshot?.data as T | undefined;
+  if (snapshot) return snapshot.data as T;
+  if (countries.length === 0) return undefined;
+
+  const [defaultSnapshot] = await database
+    .select({ data: dashboardData.data })
+    .from(dashboardData)
+    .where(
+      and(
+        eq(dashboardData.kind, kind),
+        eq(dashboardData.countries, COUNTRY_CODES),
+        period === null
+          ? isNull(dashboardData.period)
+          : eq(dashboardData.period, period),
+      ),
+    )
+    .orderBy(desc(dashboardData.createdAt))
+    .limit(1);
+
+  return defaultSnapshot?.data as T | undefined;
 }
 
 export class DashboardRepository implements IDashboardRepository {
