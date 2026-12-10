@@ -1,5 +1,7 @@
+import { Badge, Flex, Text } from "@chakra-ui/react";
 import dayjs from "dayjs";
-import { Text, Flex, Badge } from "@chakra-ui/react";
+
+export { COUNTRY_CODES } from "@/shared/countries";
 
 export const lastUpdatedAt = (date?: Date) => {
   const updatedAt = dayjs(date).format("MMM D, YYYY h:mm A");
@@ -14,16 +16,3 @@ export const lastUpdatedAt = (date?: Date) => {
     </Flex>
   );
 };
-
-export const COUNTRY_CODES = [
-  "AUS",
-  "CHN",
-  "DEU",
-  "ESP",
-  "FRA",
-  "GBR",
-  "IND",
-  "JPN",
-  "KOR",
-  "USA",
-];
