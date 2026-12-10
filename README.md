@@ -1,5 +1,33 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## PostgreSQL and Drizzle
+
+The real repositories use Drizzle ORM with PostgreSQL. Copy `.env.example` to
+`.env.local` and set `DATABASE_URL` to your PostgreSQL connection string. In
+development, the in-memory repositories remain active unless `DATABASE_URL` is
+set.
+
+Apply the initial schema with:
+
+```bash
+pnpm db:migrate
+```
+
+When changing `app/database/schema.ts`, generate a migration and then apply it:
+
+```bash
+pnpm db:generate
+pnpm db:migrate
+```
+
+Dashboard responses are stored as JSONB in `dashboard_data.data`; each row is a
+response payload for its `kind`, exact `countries` array, and optional `period`.
+Kinds are `top-news`, `indices-performance`, `sector-performance`,
+`map-performance`, `worst-industries`, `top-industries`, `gainers`, and
+`losers`. ETF and portfolio rows also store their response objects as JSONB.
+Watchlists and their items are stored relationally. An empty database returns
+the same empty response shapes as the previous real repositories.
+
 ## Getting Started
 
 First, run the development server:
