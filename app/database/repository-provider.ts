@@ -8,17 +8,23 @@ import { PortfolioRepository as RealPortfolioRepository } from "@/app/database/r
 import { WatchlistRepository as RealWatchlistRepository } from "@/app/database/repositories/real/watchlist-repository";
 import { RepositoryFacade } from "@/app/database/repository-facade";
 
-const isDevelopment = process.env.NODE_ENV === "development";
+let repositoryFacade;
 
-export const repositoryFacade = new RepositoryFacade(
-  isDevelopment
-    ? new InMemoryDashboardRepository()
-    : new RealDashboardRepository(),
-  isDevelopment ? new InMemoryEtfRepository() : new RealEtfRepository(),
-  isDevelopment
-    ? new InMemoryPortfolioRepository()
-    : new RealPortfolioRepository(),
-  isDevelopment
-    ? new InMemoryWatchlistRepository()
-    : new RealWatchlistRepository(),
-);
+if (process.env.NODE_ENV === "development") {
+  repositoryFacade = new RepositoryFacade(
+    new InMemoryDashboardRepository(),
+    new InMemoryEtfRepository(),
+    new InMemoryPortfolioRepository(),
+    new InMemoryWatchlistRepository()
+  );
+
+} else {
+  repositoryFacade = new RepositoryFacade(
+    new RealDashboardRepository(),
+    new RealEtfRepository(),
+    new RealPortfolioRepository(),
+    new RealWatchlistRepository()
+  );
+}
+
+export { repositoryFacade };
